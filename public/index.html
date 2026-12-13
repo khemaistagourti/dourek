@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dourek | Agenda de réservation en ligne pour salons de coiffure et de beauté</title>
+  <meta name="description" content="Dourek est l'agenda en ligne des salons de coiffure et des instituts de beauté au Maghreb : vos clients réservent seuls, vous les rappelez sur WhatsApp en un geste.">
+  <meta name="theme-color" content="#1e50d6">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/landing.css">
+</head>
+<body>
+  <header class="lp-head">
+    <a class="brand" href="/"><span class="door" aria-hidden="true"></span>Dourek<span class="brand-ar" lang="ar">دورك</span></a>
+    <nav class="lp-nav">
+      <button class="langbtn" id="lang" type="button"></button>
+      <a class="btn quiet small" href="/app" data-i18n="ld.nav.login">Se connecter</a>
+      <a class="btn small lp-hide-sm" href="/app?signup=1" data-i18n="ld.nav.start">Créer mon agenda</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1 data-i18n="ld.h1">Moins d'appels. Moins de rendez-vous manqués.</h1>
+        <p class="lead" data-i18n="ld.sub">Dourek est l'agenda en ligne des salons de coiffure et des instituts de beauté. Un lien à mettre sur Instagram, un rappel WhatsApp en un geste.</p>
+        <div class="hero-cta">
+          <a class="btn big" href="/app?signup=1" data-i18n="ld.cta">Créer mon agenda</a>
+          <p class="small muted" data-i18n="ld.note">Gratuit pendant le lancement. Sans carte bancaire.</p>
+        </div>
+      </div>
+
+      <div class="ticket" aria-hidden="true">
+        <div class="ticket-top">
+          <div class="ticket-label" data-i18n="ld.ticket.label">Votre tour</div>
+          <div class="ticket-time num">15:30</div>
+          <div class="ticket-date" id="tk-date"></div>
+        </div>
+        <div class="ticket-perf"><i></i></div>
+        <div class="ticket-bottom">
+          <dl>
+            <div><dt data-i18n="tk.service">Service</dt><dd data-i18n="ld.ticket.service">Coupe + barbe</dd></div>
+            <div><dt data-i18n="tk.with">Avec</dt><dd data-i18n="ld.ticket.with">Sami</dd></div>
+            <div><dt data-i18n="tk.where">Où</dt><dd data-i18n="ld.ticket.salon">Salon exemple, Tunis</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <h2 data-i18n="ld.how.title">Comment ça marche</h2>
+      <ol class="steps">
+        <li><span class="stepno">1</span><div><h3 data-i18n="ld.how.1.t"></h3><p data-i18n="ld.how.1.p"></p></div></li>
+        <li><span class="stepno">2</span><div><h3 data-i18n="ld.how.2.t"></h3><p data-i18n="ld.how.2.p"></p></div></li>
+        <li><span class="stepno">3</span><div><h3 data-i18n="ld.how.3.t"></h3><p data-i18n="ld.how.3.p"></p></div></li>
+        <li><span class="stepno">4</span><div><h3 data-i18n="ld.how.4.t"></h3><p data-i18n="ld.how.4.p"></p></div></li>
+      </ol>
+    </section>
+
+    <section class="band alt">
+      <h2 data-i18n="ld.why.title"></h2>
+      <div class="why">
+        <div><h3 data-i18n="ld.why.1.t"></h3><p data-i18n="ld.why.1.p"></p></div>
+        <div><h3 data-i18n="ld.why.2.t"></h3><p data-i18n="ld.why.2.p"></p></div>
+        <div><h3 data-i18n="ld.why.3.t"></h3><p data-i18n="ld.why.3.p"></p></div>
+        <div><h3 data-i18n="ld.why.4.t"></h3><p data-i18n="ld.why.4.p"></p></div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="price">
+        <h2 data-i18n="ld.price.title"></h2>
+        <p data-i18n="ld.price.p"></p>
+        <a class="btn big" href="/app?signup=1" data-i18n="ld.cta">Créer mon agenda</a>
+      </div>
+    </section>
+
+    <section class="band alt">
+      <h2 data-i18n="ld.faq.title"></h2>
+      <div class="faq">
+        <details><summary data-i18n="ld.faq.1.q"></summary><p data-i18n="ld.faq.1.a"></p></details>
+        <details><summary data-i18n="ld.faq.2.q"></summary><p data-i18n="ld.faq.2.a"></p></details>
+        <details><summary data-i18n="ld.faq.3.q"></summary><p data-i18n="ld.faq.3.a"></p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lp-foot">
+    <a class="brand" href="/"><span class="door" aria-hidden="true"></span>Dourek<span class="brand-ar" lang="ar">دورك</span></a>
+    <a href="/app" data-i18n="ld.foot.login">Espace salon</a>
+  </footer>
+
+  <script type="module" src="/js/landing.js"></script>
+</body>
+</html>

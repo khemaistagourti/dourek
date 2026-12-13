@@ -1,0 +1,216 @@
+/* Dourek — one stylesheet for the landing page, the owner app and the booking page.
+   Palette comes from Sidi Bou Said: whitewashed walls, door blue, a touch of harissa. */
+
+@font-face {
+  font-family: 'Readex Pro';
+  src: url('/fonts/readex-pro-arabic-wght-normal.woff2') format('woff2-variations');
+  font-weight: 160 700;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: 'Readex Pro';
+  src: url('/fonts/readex-pro-latin-wght-normal.woff2') format('woff2-variations');
+  font-weight: 160 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --ink: #0f1f3d;
+  --ink-2: #4a5a78;
+  --ink-3: #6b7a96;
+  --line: #dbe2ec;
+  --bg: #f3f6fa;
+  --surface: #ffffff;
+  --door: #1e50d6;
+  --door-deep: #163ba3;
+  --door-soft: #e6edfc;
+  --harissa: #c0301b;
+  --harissa-soft: #fbe8e4;
+  --leaf: #17784f;
+  --leaf-soft: #e0f2e9;
+  --brass: #a87a10;
+  --brass-soft: #f8efd6;
+  --focus: #1e50d6;
+  --lh: 1.5;
+  --ctl: 48px;
+  --r-ctl: 12px;
+  --shadow-sheet: 0 -8px 32px rgba(15, 31, 61, 0.18);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html[lang='ar'] { --lh: 1.75; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/var(--lh) 'Readex Pro', system-ui, 'Segoe UI', Tahoma, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+html[lang='ar'] h1, html[lang='ar'] h2, html[lang='ar'] h3 { letter-spacing: 0; line-height: 1.45; }
+a { color: var(--door); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+img, svg { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-2); }
+.small { font-size: 14px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+
+/* ---------- icons ---------- */
+.ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+[dir='rtl'] .flip { transform: scaleX(-1); }
+.flip-always { transform: scaleX(-1); }
+[dir='rtl'] .flip-always { transform: none; }
+
+/* ---------- brand mark: a door arch ---------- */
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 20px; }
+.door { width: 22px; height: 28px; background: var(--door); border-radius: 11px 11px 3px 3px; position: relative; flex: none; }
+.door::after { content: ''; position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #fff; inset-inline-end: 4px; top: 15px; }
+.brand-ar { font-weight: 500; color: var(--ink-2); font-size: 17px; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: var(--ctl); padding: 0 20px; border-radius: var(--r-ctl);
+  border: 1.5px solid transparent; background: var(--door); color: #fff;
+  font-weight: 500; text-decoration: none; line-height: 1.2; text-align: center;
+}
+.btn:hover { background: var(--door-deep); }
+.btn:active { transform: translateY(1px); }
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn.quiet { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.btn.quiet:hover { background: var(--door-soft); border-color: var(--door); }
+.btn.wa { background: var(--leaf); }
+.btn.wa:hover { background: #0f5f3d; }
+.btn.danger { background: var(--surface); color: var(--harissa); border-color: var(--harissa-soft); }
+.btn.danger:hover { background: var(--harissa-soft); }
+.btn.block { display: flex; width: 100%; }
+.btn.small { min-height: 40px; padding: 0 14px; font-size: 15px; white-space: nowrap; }
+.btn.icon { padding: 0; width: var(--ctl); }
+.btn.big { min-height: 56px; font-size: 17px; padding: 0 28px; }
+
+/* ---------- forms ---------- */
+.field { display: grid; gap: 6px; margin-bottom: 16px; }
+.field > label, .field > .lab { font-weight: 500; font-size: 15px; }
+.field .hint { color: var(--ink-3); font-size: 14px; }
+.input, .select, .textarea {
+  width: 100%; min-height: var(--ctl); padding: 10px 14px; border-radius: var(--r-ctl);
+  border: 1.5px solid var(--line); background: var(--surface); outline: none;
+}
+.textarea { min-height: 110px; resize: vertical; line-height: 1.5; }
+.input:focus, .select:focus, .textarea:focus { border-color: var(--door); box-shadow: 0 0 0 3px var(--door-soft); }
+.input.err { border-color: var(--harissa); }
+.input-group { display: flex; align-items: stretch; direction: ltr; }
+.input-group .pre { display: grid; place-items: center; padding: 0 12px; border: 1.5px solid var(--line); border-inline-end: 0; background: var(--bg); border-radius: var(--r-ctl) 0 0 var(--r-ctl); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.input-group .input { border-radius: 0 var(--r-ctl) var(--r-ctl) 0; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-error { color: var(--harissa); background: var(--harissa-soft); padding: 10px 14px; border-radius: var(--r-ctl); margin-bottom: 16px; font-size: 15px; }
+
+.seg { display: flex; background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r-ctl); padding: 3px; gap: 3px; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+.seg::-webkit-scrollbar { display: none; }
+.seg button { flex: 1 0 auto; white-space: nowrap; min-height: 42px; border: 0; border-radius: 9px; background: transparent; color: var(--ink-2); font-weight: 500; padding: 0 10px; }
+.seg button[aria-pressed='true'] { background: var(--door); color: #fff; }
+
+.choice { display: grid; gap: 8px; }
+.choice label { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: var(--r-ctl); background: var(--surface); cursor: pointer; }
+.choice input { accent-color: var(--door); width: 20px; height: 20px; margin: 0; }
+.choice label:has(input:checked) { border-color: var(--door); background: var(--door-soft); }
+.choice label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* ---------- lists ---------- */
+.list { background: var(--surface); border-block: 1px solid var(--line); }
+.item { display: flex; align-items: center; gap: 14px; padding: 14px 16px; width: 100%; text-align: start; background: none; border: 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+.item:last-child { border-bottom: 0; }
+button.item:hover, a.item:hover { background: var(--door-soft); }
+.item .grow { flex: 1; min-width: 0; }
+.item .title { font-weight: 500; overflow-wrap: anywhere; }
+.item .sub { color: var(--ink-2); font-size: 14px; overflow-wrap: anywhere; }
+
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 500; background: var(--door-soft); color: var(--door-deep); white-space: nowrap; }
+.chip.done { background: var(--leaf-soft); color: var(--leaf); }
+.chip.no_show { background: var(--harissa-soft); color: var(--harissa); }
+.chip.cancelled { background: #e9edf3; color: var(--ink-3); }
+.chip.warn { background: var(--brass-soft); color: #7a5600; }
+.chip .ico { width: 14px; height: 14px; stroke-width: 2.4; }
+
+/* ---------- toast & sheet ---------- */
+.toast-host { position: fixed; inset-inline: 0; bottom: 92px; display: grid; justify-items: center; gap: 8px; pointer-events: none; z-index: 60; padding: 0 16px; }
+.toast { background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 12px; font-size: 15px; max-width: 420px; box-shadow: 0 8px 24px rgba(15, 31, 61, 0.3); animation: pop 0.18s ease-out; }
+.toast.bad { background: var(--harissa); }
+@keyframes pop { from { opacity: 0; transform: translateY(8px); } }
+
+.backdrop { position: fixed; inset: 0; background: rgba(15, 31, 61, 0.5); z-index: 50; display: flex; align-items: flex-end; justify-content: center; animation: fade 0.15s ease-out; }
+@keyframes fade { from { opacity: 0; } }
+.sheet { background: var(--surface); width: 100%; max-width: 560px; max-height: 92vh; overflow: auto; border-radius: 20px 20px 0 0; box-shadow: var(--shadow-sheet); animation: rise 0.2s ease-out; overscroll-behavior: contain; }
+@keyframes rise { from { transform: translateY(24px); opacity: 0.6; } }
+.sheet-head { display: flex; align-items: center; gap: 12px; padding: 18px 20px 6px; position: sticky; top: 0; background: var(--surface); z-index: 1; }
+.sheet-head h2 { flex: 1; font-size: 20px; }
+.sheet-body { padding: 8px 20px 24px; }
+.sheet-actions { display: grid; gap: 10px; margin-top: 8px; }
+@media (min-width: 700px) {
+  .backdrop { align-items: center; }
+  .sheet { border-radius: 20px; }
+}
+
+/* ---------- empty states ---------- */
+.empty { padding: 36px 24px; text-align: center; display: grid; gap: 12px; justify-items: center; color: var(--ink-2); }
+.empty h3 { color: var(--ink); font-size: 18px; }
+.empty p { max-width: 34ch; }
+
+.spinner { width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--door-soft); border-top-color: var(--door); animation: spin 0.8s linear infinite; margin: 40px auto; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ---------- ticket: the booking as a blue door with a time ---------- */
+.ticket { width: min(100%, 360px); margin-inline: auto; filter: drop-shadow(0 12px 24px rgba(15, 31, 61, 0.14)); }
+.ticket-top {
+  background-color: var(--door);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 2px, transparent 2.5px);
+  background-size: 22px 22px; background-position: 11px 11px;
+  color: #fff; text-align: center;
+  border-radius: 50% 50% 0 0 / 150px 150px 0 0;
+  padding: 64px 24px 26px;
+}
+.ticket-label { font-size: 17px; opacity: 0.9; }
+.ticket-time { font-size: 68px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin: 6px 0 4px; }
+.ticket-date { font-size: 18px; font-weight: 500; }
+.ticket-perf { position: relative; height: 24px; background: var(--surface); }
+.ticket-perf::before { content: ''; position: absolute; inset-inline: 22px; top: 11px; border-top: 2px dashed var(--line); }
+.ticket-perf::after, .ticket-perf i { content: ''; position: absolute; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--bg); }
+.ticket-perf::after { inset-inline-start: -10px; }
+.ticket-perf i { inset-inline-end: -10px; }
+.ticket-bottom { background: var(--surface); border-radius: 0 0 16px 16px; padding: 4px 24px 24px; display: grid; gap: 14px; }
+.ticket-bottom dt { color: var(--ink-3); font-size: 14px; }
+.ticket-bottom dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.ticket-bottom dl { display: grid; gap: 12px; margin: 0; }
+
+/* ---------- print poster (QR code for the salon wall) ---------- */
+#poster { display: none; }
+@media print {
+  body.printing { background: #fff; }
+  body.printing > :not(#poster) { display: none !important; }
+  body.printing #poster { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; min-height: 100vh; text-align: center; padding: 40px; }
+  #poster h1 { font-size: 44px; }
+  #poster h2, #poster p { display: grid; gap: 6px; }
+  #poster .ar { font-size: 0.95em; }
+  #poster .qr { width: 360px; height: 360px; }
+  #poster .url { font-size: 22px; direction: ltr; }
+  @page { margin: 12mm; }
+}
+
+/* language toggle, shared by landing, owner app and booking pages */
+.langbtn { min-height: 40px; min-width: 44px; padding: 0 10px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); font-weight: 500; color: var(--ink); white-space: nowrap; }
+.langbtn:hover { border-color: var(--door); }

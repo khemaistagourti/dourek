@@ -1,0 +1,24 @@
+# Déploiement Render. SQLite écrit sur un disque : il faut un plan payant (disque persistant).
+# Pour une simple démo, passez plan: free et supprimez le bloc "disk" : les données seront perdues
+# à chaque redémarrage ou redéploiement.
+services:
+  - type: web
+    name: dourek
+    runtime: node
+    plan: starter
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    disk:
+      name: dourek-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: SESSION_SECRET
+        generateValue: true

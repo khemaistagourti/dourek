@@ -1,0 +1,15 @@
+{
+  "name": "dourek",
+  "version": "0.1.0",
+  "description": "Dourek (دورك) — agenda de réservation en ligne pour salons de coiffure et instituts de beauté au Maghreb",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/e2e.test.js test/i18n.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
