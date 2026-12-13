@@ -30,7 +30,8 @@ html[lang='ar'] .hero h1 { line-height: 1.35; letter-spacing: 0; max-width: 16ch
 .faq summary { font-weight: 500; cursor: pointer; font-size: 18px; list-style-position: inside; }
 .faq details p { margin-top: 10px; color: var(--ink-2); max-width: 56ch; }
 
-.lp-foot { display: flex; justify-content: space-between; align-items: center; padding: 28px 20px 40px; max-width: 1100px; margin-inline: auto; }
+.lp-foot { display: flex; flex-wrap: wrap; gap: 12px 20px; justify-content: space-between; align-items: center; padding: 28px 20px 40px; max-width: 1100px; margin-inline: auto; }
+.lp-foot-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .lp-foot a:not(.brand) { color: var(--ink-2); }
 
 @media (min-width: 760px) {

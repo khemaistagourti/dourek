@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dourek</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <style>
+    .off { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; }
+    .off h1 { font-size: 24px; }
+    .off p { color: var(--ink-2); max-width: 30ch; }
+    .off .ar { direction: rtl; }
+  </style>
+</head>
+<body>
+  <main class="off">
+    <span class="door" aria-hidden="true"></span>
+    <h1>Pas de connexion</h1>
+    <p>Vérifiez votre connexion internet, puis réessayez.</p>
+    <h1 class="ar" lang="ar">لا يوجد اتصال</h1>
+    <p class="ar" lang="ar">تحقق من اتصالك بالإنترنت ثم أعد المحاولة.</p>
+    <a class="btn" href="/app">Réessayer · إعادة المحاولة</a>
+  </main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "packageId": "tn.dourek.app",
+  "host": "dourek.onrender.com",
+  "name": "Dourek",
+  "launcherName": "Dourek",
+  "display": "standalone",
+  "themeColor": "#1e50d6",
+  "navigationColor": "#f3f6fa",
+  "backgroundColor": "#f3f6fa",
+  "enableNotifications": false,
+  "startUrl": "/app",
+  "iconUrl": "https://dourek.onrender.com/img/icon-512.png",
+  "maskableIconUrl": "https://dourek.onrender.com/img/icon-maskable-512.png",
+  "webManifestUrl": "https://dourek.onrender.com/manifest.webmanifest",
+  "fullScopeUrl": "https://dourek.onrender.com/",
+  "appVersion": "1.0.0",
+  "appVersionCode": 1,
+  "minSdkVersion": 21,
+  "fallbackType": "customtabs",
+  "signingKey": { "path": "./dourek.keystore", "alias": "dourek" }
+}

@@ -1,5 +1,6 @@
 import express from 'express';
 import path from 'node:path';
+import fs from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { openDb } from './src/db.js';
 import { getSecret } from './src/auth.js';
@@ -52,6 +53,30 @@ export function createApp({ dataDir = process.env.DATA_DIR || path.join(here, 'd
   app.use('/api/public', publicRouter({ db }));
   app.use('/api', ownerRouter({ db, secret }));
   app.use('/api', (req, res) => res.status(404).json({ error: 'not_found' }));
+
+  // Privacy policy for the stores. The contact address comes from CONTACT_EMAIL; nothing is invented when it is not set.
+  const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const privacyTemplate = fs.readFileSync(path.join(here, 'src', 'privacy.html'), 'utf8');
+  app.get('/confidentialite', (req, res) => {
+    const mail = (process.env.CONTACT_EMAIL || '').trim();
+    const link = mail ? `<a href="mailto:${escapeHtml(mail)}">${escapeHtml(mail)}</a>` : null;
+    res
+      .type('html')
+      .send(
+        privacyTemplate
+          .replace('{{CONTACT_FR}}', link || "l'adresse indiquée sur la fiche de l'application")
+          .replace('{{CONTACT_AR}}', link || 'العنوان المذكور في صفحة التطبيق'),
+      );
+  });
+
+  // Digital Asset Links: lets the Android app (Trusted Web Activity) open this site without a browser bar.
+  // ANDROID_PACKAGE is the app id, ANDROID_SHA256 the signing certificate fingerprint(s), comma-separated.
+  app.get('/.well-known/assetlinks.json', (req, res) => {
+    const pkg = (process.env.ANDROID_PACKAGE || '').trim();
+    const prints = (process.env.ANDROID_SHA256 || '').split(',').map((s) => s.trim()).filter(Boolean);
+    if (!pkg || !prints.length) return res.status(404).json({ error: 'not_found' });
+    res.json([{ relation: ['delegate_permission/common.handle_all_urls'], target: { namespace: 'android_app', package_name: pkg, sha256_cert_fingerprints: prints } }]);
+  });
 
   const page = (file) => (req, res) => res.sendFile(path.join(publicDir, file));
   app.get('/app', page('app.html'));

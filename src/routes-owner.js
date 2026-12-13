@@ -321,6 +321,21 @@ export function ownerRouter({ db, secret }) {
   });
 
   // ---------- clients ----------
+  // Account deletion (app stores require it): removes the salon, every booking and the login itself.
+  r.delete('/account', authLimit, (req, res) => {
+    const user = db.prepare('SELECT * FROM users WHERE id = ?').get(req.user.id);
+    if (!verifyPassword(String(req.body?.password ?? ''), user.pass_hash)) return bad(res, 'password_wrong', 403);
+    tx(db, () => {
+      for (const table of ['bookings', 'blocks', 'hours', 'services', 'staff']) {
+        db.prepare(`DELETE FROM ${table} WHERE salon_id = ?`).run(req.salon.id);
+      }
+      db.prepare('DELETE FROM salons WHERE id = ?').run(req.salon.id);
+      db.prepare('DELETE FROM users WHERE id = ?').run(user.id);
+    });
+    clearSessionCookie(res);
+    res.json({ ok: true });
+  });
+
   r.get('/clients', (req, res) => {
     const clients = db
       .prepare(

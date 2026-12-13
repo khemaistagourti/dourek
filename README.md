@@ -22,6 +22,8 @@ Variables d'environnement :
 | `DATA_DIR` | dossier de la base SQLite | `./data` |
 | `SESSION_SECRET` | clé de signature des sessions | générée et gardée dans `DATA_DIR/session.secret` |
 | `NODE_ENV=production` | cookie `Secure`, derrière un proxy HTTPS | |
+| `CONTACT_EMAIL` | adresse affichée dans la politique de confidentialité (`/confidentialite`) | non affichée |
+| `ANDROID_PACKAGE`, `ANDROID_SHA256` | publient `/.well-known/assetlinks.json` pour l'appli Android (empreintes séparées par des virgules) | 404 |
 
 ## Ce que fait la v0.1
 
@@ -32,13 +34,14 @@ Variables d'environnement :
 - Anti double-réservation (transaction SQLite), préavis minimum, horizon de réservation, 3 rendez-vous à venir maximum par téléphone et par salon.
 - Numéros tunisiens, algériens, marocains, français ; chiffres arabes acceptés.
 - Affiche à imprimer avec QR code, bilingue.
+- Suppression du compte dans l'appli (Salon, Infos), politique de confidentialité en français et en arabe, page hors connexion.
 
 ## Ce que la v0.1 ne fait pas encore
 
 - **Pas de paiement** (Flouci, Konnect, D17 : à brancher). Gratuit pendant le lancement.
 - **Pas d'envoi automatique** de rappels : WhatsApp Business API est payant par message et demande un compte validé par Meta.
 - Arabe standard simple, pas de dialecte tunisien.
-- Pas d'application mobile native ni de mode hors-ligne. Le manifeste et les icônes sont présents, mais l'installation sur l'écran d'accueil n'a pas été testée sur de vrais téléphones.
+- Pas d'application mobile native : le dossier `playstore/` contient tout pour en publier une (fiche, images, guide), mais le fichier Android n'a pas été construit ni testé sur un vrai téléphone.
 - Pas de mot de passe oublié, pas de vérification d'e-mail.
 
 ## Déployer
@@ -62,6 +65,7 @@ Derrière un proxy HTTPS, `trust proxy` est réglé sur 1.
     src/phone.js         normalisation des numéros
     public/              pages et scripts sans étape de build (landing, /app, /s, /b)
     test/                tests de bout en bout et de traduction
+    playstore/           fiche, images et guide pour publier sur le Play Store
 
 ## Avant de lancer pour de vrai
 

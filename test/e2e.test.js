@@ -270,3 +270,24 @@ test('salon settings: slug, language and validation', async () => {
   assert.equal((await fetch(`${base}/api/public/salon/chez-leila`)).status, 200);
   assert.equal((await fetch(`${base}/api/public/salon/settings-one`)).status, 404, 'old address stops working');
 });
+
+test('deleting the account removes the salon, its bookings and the login', async () => {
+  const c = client();
+  const ok = await c('POST', '/api/auth/signup', signupBody({ email: 'gone@example.com', salon_name: 'Salon Parti' }));
+  assert.equal(ok.status, 201);
+  const slug = ok.json.salon.slug;
+  const svc = ok.json.services[0];
+  const day = openDay();
+  const booked = await c('POST', '/api/bookings', { service_id: svc.id, staff_id: 'any', date: day, time: 600, name: 'Client Test', phone: '98 765 432' });
+  assert.equal(booked.status, 201);
+
+  assert.equal((await c('DELETE', '/api/account', { password: 'mauvaismotdepasse' })).json.error, 'password_wrong');
+  assert.equal((await c('GET', '/api/me')).status, 200); // still there after a wrong password
+
+  assert.equal((await c('DELETE', '/api/account', { password: 'motdepasse1' })).status, 200);
+  assert.equal((await c('GET', '/api/me')).status, 401);
+  assert.equal((await client()('GET', `/api/public/salon/${slug}`)).status, 404);
+  assert.equal((await client()('POST', '/api/auth/login', { email: 'gone@example.com', password: 'motdepasse1' })).status, 401);
+  // the freed email can be used again
+  assert.equal((await client()('POST', '/api/auth/signup', signupBody({ email: 'gone@example.com', salon_name: 'Salon Parti' }))).status, 201);
+});

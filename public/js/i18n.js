@@ -11,7 +11,7 @@ const D = {
   'common.copied': ['Lien copié', 'تم نسخ الرابط'],
   'common.saved': ['Enregistré', 'تم الحفظ'],
   'common.loading': ['Chargement…', 'جاري التحميل…'],
-  'common.min': ['min', 'د'],
+  'common.min': ['min', 'دقيقة'],
   'common.today': ["Aujourd'hui", 'اليوم'],
   'common.tomorrow': ['Demain', 'غدا'],
   'common.dt': ['DT', 'د.ت'],
@@ -47,6 +47,7 @@ const D = {
   'err.service_not_found': ["Ce service n'existe plus.", 'هذه الخدمة لم تعد موجودة.'],
   'err.staff_not_found': ["Cette personne n'est plus disponible.", 'هذا الشخص لم يعد متاحا.'],
   'err.time_invalid': ["Cette heure n'est pas valide.", 'هذا الوقت غير صالح.'],
+  'err.password_wrong': ['Mot de passe incorrect.', 'كلمة السر غير صحيحة.'],
   'err.forbidden': ['Action refusée.', 'تم رفض العملية.'],
 
   // ---- status ----
@@ -93,6 +94,7 @@ const D = {
   'ld.faq.2.a': ['Pas encore. Un bouton ouvre WhatsApp avec le message déjà écrit, et vous l\'envoyez en un appui.', 'ليس بعد. زر يفتح واتساب والرسالة مكتوبة مسبقا، وترسلها بضغطة واحدة.'],
   'ld.faq.3.q': ['Que se passe-t-il si un client annule ?', 'ماذا لو ألغى الحريف موعده؟'],
   'ld.faq.3.a': ['Il annule depuis son billet de réservation. Le créneau redevient libre aussitôt.', 'يلغيه من تذكرة الحجز الخاصة به. ويصبح الوقت متاحا فورا.'],
+  'ld.foot.privacy': ['Confidentialité', 'الخصوصية'],
   'ld.foot.login': ['Espace salon', 'فضاء الصالون'],
 
   // ---- auth ----
@@ -231,6 +233,10 @@ const D = {
   'hrs.break.remove': ['Retirer la pause', 'إزالة الاستراحة'],
   'hrs.break': ['Pause', 'استراحة'],
   'hrs.save': ['Enregistrer les horaires', 'حفظ الأوقات'],
+  'inf.delete': ['Supprimer mon compte', 'حذف حسابي'],
+  'inf.delete.title': ['Supprimer définitivement le compte ?', 'حذف الحساب نهائيا؟'],
+  'inf.delete.text': ['Le salon, les services, les horaires et tous les rendez-vous seront effacés. Cette action ne peut pas être annulée.', 'سيتم مسح الصالون والخدمات والأوقات وكل المواعيد. لا يمكن التراجع عن هذا الإجراء.'],
+  'inf.delete.confirm': ['Supprimer définitivement', 'حذف نهائيا'],
   'inf.name': ['Nom du salon', 'اسم الصالون'],
   'inf.phone': ['Téléphone (WhatsApp)', 'الهاتف (واتساب)'],
   'inf.city': ['Ville', 'المدينة'],

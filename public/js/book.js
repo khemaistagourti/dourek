@@ -21,7 +21,7 @@ function useSalonLang(salon) {
 }
 
 function identity(salon, rerender) {
-  const where = [salon.address, salon.city].filter(Boolean).join(', ');
+  const where = [salon.address, salon.city].filter(Boolean).join(comma());
   return h(
     'header',
     { class: 'bp-head' },
@@ -255,14 +255,14 @@ async function ticketPage(token) {
     const { booking: b, salon } = data;
     document.title = `${t('tk.title')} | ${salon.name}`;
     const cancelled = b.status === 'cancelled';
-    const where = [salon.address, salon.city].filter(Boolean).join(', ');
+    const where = [salon.address, salon.city].filter(Boolean).join(comma());
     const heading = cancelled ? t('tk.cancelled') : b.status === 'confirmed' ? (b.can_cancel ? t('tk.booked') : t('tk.past')) : t(`status.${b.status}`);
 
     const rows = [
       [t('tk.service'), b.service_name],
       b.service_price != null ? [t('tk.price'), h('span', { class: 'price' }, fmtPrice(b.service_price))] : null,
       [t('tk.with'), b.staff_name],
-      [t('tk.where'), [salon.name, where].filter(Boolean).join(', ')],
+      [t('tk.where'), [salon.name, where].filter(Boolean).join(comma())],
     ].filter(Boolean);
 
     const ics = new Blob([buildIcs(b, salon, token)], { type: 'text/calendar;charset=utf-8' });

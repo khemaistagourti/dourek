@@ -5,6 +5,9 @@ import {
 } from './common.js';
 import qrcode from './vendor/qrcode.mjs';
 
+// Lets the installed app show an offline page instead of a browser error.
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+
 const root = document.getElementById('root');
 
 const S = {
@@ -319,7 +322,7 @@ async function agendaView() {
       'div',
       { class: 'daynav' },
       h('button', { class: 'iconbtn', type: 'button', 'aria-label': t('agenda.prev'), onclick: () => go1(-1) }, icon('chevron', 'flip-always')),
-      h('div', { class: 'when' }, h('strong', {}, fmtDate(d)), h('span', {}, [rel, rel ? ', ' : '', count].join(''))),
+      h('div', { class: 'when' }, h('strong', {}, fmtDate(d)), h('span', {}, [rel, rel ? comma() : '', count].join(''))),
       h('button', { class: 'iconbtn', type: 'button', 'aria-label': t('agenda.next'), onclick: () => go1(1) }, icon('chevron', 'flip')),
     ),
     h(
@@ -756,7 +759,37 @@ function infoPane() {
     select('max_days', t('inf.horizon'), s.max_days, [14, 30, 60, 90].map((v) => [v, t('inf.days', { n: v })])),
     select('slot_step', t('inf.step'), s.slot_step, [10, 15, 20, 30, 60].map((v) => [v, t('inf.minutes', { n: v })])),
     h('button', { class: 'btn block big', type: 'submit' }, t('common.save')),
+    h('hr', { class: 'sep' }),
+    h('button', { class: 'btn danger block', type: 'button', onclick: deleteAccountSheet }, t('inf.delete')),
   );
+}
+
+function deleteAccountSheet() {
+  sheet(t('inf.delete.title'), (close) => {
+    const err = h('div', { class: 'form-error', role: 'alert', hidden: true });
+    const pass = h('input', { class: 'input', id: 'del-pass', type: 'password', autocomplete: 'current-password', dir: 'ltr' });
+    const go = h('button', { class: 'btn danger', type: 'button' }, t('inf.delete.confirm'));
+    go.onclick = async () => {
+      err.hidden = true;
+      go.disabled = true;
+      try {
+        await api('DELETE', '/api/account', { password: pass.value });
+        close();
+        S.me = null;
+        render();
+      } catch (e) {
+        err.textContent = errMsg(e);
+        err.hidden = false;
+        go.disabled = false;
+      }
+    };
+    return h('div', {},
+      h('div', { class: 'stack' },
+        h('p', {}, t('inf.delete.text')),
+        err,
+        h('div', { class: 'field' }, h('label', { for: 'del-pass' }, t('auth.password')), pass)),
+      h('div', { class: 'sheet-actions' }, go, h('button', { class: 'btn quiet', type: 'button', onclick: close }, t('common.close'))));
+  });
 }
 
 function msgsPane() {
